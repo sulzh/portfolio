@@ -1,98 +1,97 @@
 const roles = [
   {
-    years: "2022—2026",
+    years: "22—26",
     company: "Rail / Ripple",
     role: "Senior Frontend Engineer",
-    description:
-      "First frontend hire and sole UI engineer at a Canadian fintech startup acquired by Ripple. Built three production applications from zero and owned the frontend from architecture to deployment.",
+    description: "First frontend hire and sole UI engineer at a Canadian fintech startup acquired by Ripple. Built three production applications from zero and owned the frontend from architecture through release.",
     tags: ["React", "TypeScript", "RTK Query", "Auth0", "Okta"],
   },
   {
-    years: "2018—2022",
+    years: "18—22",
     company: "DAXX / Grid Dynamics",
     role: "Frontend Developer",
-    description:
-      "Made complex biological data legible for scientific users through high-performance React applications, force-directed graphs, heatmaps, trees, charts, and custom D3 visualizations.",
+    description: "Turned complex biological data into clear, high-performance interfaces for scientific users: force graphs, heatmaps, trees, charts, and custom D3 visualizations.",
     tags: ["React", "D3.js", "Redux", "Redux-Saga"],
   },
   {
-    years: "2017—2018",
+    years: "17—18",
     company: "Omnicore",
     role: "Junior Frontend Developer",
-    description:
-      "Shipped responsive, pixel-accurate e-commerce experiences for New Balance, Vsi Svoi, MD Fashion, Ultra Shop, and Borjomi.",
+    description: "Shipped responsive, pixel-accurate e-commerce experiences for New Balance, Vsi Svoi, MD Fashion, Ultra Shop, and Borjomi.",
     tags: ["JavaScript", "SCSS", "Handlebars", "Figma"],
   },
   {
-    years: "2014—2017",
-    company: "Twin Win Games + Olshansky & Partners",
+    years: "14—17",
+    company: "Twin Win / Olshansky",
     role: "Early career",
-    description:
-      "Built browser games, interactive web experiences, and a real-time multiplayer chess game after starting in analytics, technical SEO, and digital marketing.",
+    description: "Built browser games, interactive web experiences, and a real-time chess game after starting in analytics, technical SEO, and digital marketing.",
     tags: ["HTML5", "jQuery", "WordPress", "SEO"],
   },
 ];
 
-const capabilities = [
-  ["01", "Product frontend", "Customer-facing SaaS, internal tools, onboarding, dashboards, and complex business forms."],
-  ["02", "Data-rich UI", "Advanced tables, filtering, reusable layouts, entity management, and smooth visualization of large datasets."],
-  ["03", "Systems & delivery", "UI architecture, API integration, secure auth, BFF layers, testing, production debugging, and deployment."],
+const systems = [
+  ["01", "Product systems", "Customer SaaS, internal tools, onboarding flows, dashboards, and business-critical forms."],
+  ["02", "Dense data", "Advanced tables, filtering, entity management, and smooth visualization of large datasets."],
+  ["03", "End-to-end delivery", "Architecture, secure auth, BFF layers, testing, production debugging, and deployment."],
 ];
 
 const skillGroups = [
-  ["Core", "TypeScript · JavaScript · React · Next.js · React Native"],
-  ["State & data", "Redux Toolkit · RTK Query · Redux-Saga · TanStack Table · D3.js"],
-  ["UI & forms", "Material UI · TanStack Router · Formik · HTML · CSS · SCSS"],
-  ["Platform", "REST · Node.js · Express · Auth0 · Okta · OAuth/OIDC · Jest"],
+  ["Core", "TypeScript / JavaScript / React / Next.js / React Native"],
+  ["State + data", "Redux Toolkit / RTK Query / Redux-Saga / TanStack / D3.js"],
+  ["UI systems", "Material UI / Formik / HTML / CSS / SCSS / Figma"],
+  ["Platform", "REST / Node.js / Express / Auth0 / Okta / OAuth / Jest"],
 ];
 
 export default function Home() {
   return (
     <main>
       <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Andrii Sulzhyk, home">
-          AS<span>®</span>
-        </a>
+        <a className="wordmark" href="#top" aria-label="Andrii Sulzhyk, home">AS/09</a>
+        <p className="header-role">Senior Frontend Engineer<br />Independent portfolio / 2026</p>
         <nav aria-label="Primary navigation">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a className="nav-cta" href="mailto:a.sulzhyk@gmail.com">Let’s talk ↗</a>
+          <a href="#work">Index</a>
+          <a href="#experience">Track</a>
+          <a className="nav-cta" href="mailto:a.sulzhyk@gmail.com">Contact ↗</a>
         </nav>
       </header>
 
       <section className="hero" id="top">
-        <div className="eyebrow"><span className="status-dot" /> Available for the next good thing</div>
-        <h1>I turn complex<br />products into<br /><em>clear interfaces.</em></h1>
-        <div className="hero-bottom">
-          <p className="intro">Senior Frontend Engineer with 9 years of experience building dependable products for fintech, healthcare, and e-commerce.</p>
-          <div className="hero-meta">
-            <span>Kraków, Poland</span>
-            <span>50.0647° N, 19.9450° E</span>
-          </div>
+        <div className="signal-field" aria-hidden="true">
+          <div className="signal signal-a" /><div className="signal signal-b" />
+          <div className="signal signal-c" /><div className="signal signal-d" />
+          <div className="signal signal-e" />
         </div>
-        <div className="orbit-mark" aria-hidden="true"><span>9</span><small>YEARS<br />IN UI</small></div>
+        <div className="hero-kicker"><span className="status-dot" /> Open to ambitious product work <span>KRK / PL / CET</span></div>
+        <div className="hero-title">
+          <p className="micro-copy">Product thinking<br />Visual precision<br />Engineering depth</p>
+          <h1>Complexity,<br /><em>made clear.</em></h1>
+        </div>
+        <div className="hero-footer">
+          <p>Andrii Sulzhyk is a Senior Frontend Engineer building durable, high-clarity interfaces for fintech, healthcare, and commerce.</p>
+          <div className="specs"><span>09 years in UI</span><span>03 apps from zero</span><span>01 frontend owner</span></div>
+        </div>
       </section>
 
-      <section className="manifesto" id="about">
-        <p className="section-label">A / Approach</p>
-        <p className="statement">I work where product thinking, visual craft, and engineering discipline meet. From an ambiguous brief to a reliable interface people can use every day.</p>
-        <div className="proof-row">
-          <div><strong>03</strong><span>Production apps built<br />from the ground up at Rail</span></div>
-          <div><strong>01</strong><span>Sole frontend owner<br />across the company</span></div>
-          <div><strong>09</strong><span>Years building for<br />real people and teams</span></div>
+      <section className="intro-band" id="about">
+        <p className="vertical-note">Movement / Systems / Progression</p>
+        <div className="intro-copy">
+          <span className="section-code">A.001 — Profile</span>
+          <p>I work at the point where ambiguous product requirements become interfaces people can trust.</p>
         </div>
+        <div className="disc" aria-hidden="true"><span>AS</span></div>
       </section>
 
       <section className="work" id="work">
-        <div className="section-heading">
-          <p className="section-label">B / Selected impact</p>
-          <h2>Useful software,<br /><em>carefully made.</em></h2>
+        <div className="section-head">
+          <span className="section-code">B.002 — Selected impact</span>
+          <h2>Built for<br /><em>real pressure.</em></h2>
+          <p>From customer onboarding to compliance operations and scientific discovery.</p>
         </div>
-        <div className="capability-grid">
-          {capabilities.map(([number, title, copy]) => (
-            <article className="capability" key={number}>
-              <span>{number}</span>
-              <div className="capability-shape" aria-hidden="true" />
+        <div className="system-grid">
+          {systems.map(([number, title, copy], index) => (
+            <article className="system-card" key={number}>
+              <div className={`card-graphic graphic-${index + 1}`} aria-hidden="true"><i /><i /><i /></div>
+              <div className="card-meta"><span>{number}</span><span>UI / SYSTEM</span></div>
               <h3>{title}</h3>
               <p>{copy}</p>
             </article>
@@ -100,24 +99,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="experience">
-        <div className="section-heading compact">
-          <p className="section-label">C / Experience</p>
-          <h2>From pixels<br />to <em>platforms.</em></h2>
+      <section className="experience" id="experience">
+        <div className="section-head inverse">
+          <span className="section-code">C.003 — Experience log</span>
+          <h2>09 years.<br /><em>One throughline.</em></h2>
+          <p>Make difficult software feel obvious.</p>
         </div>
         <div className="timeline">
-          {roles.map((item) => (
+          {roles.map((item, index) => (
             <article className="role" key={item.company}>
+              <div className="role-count">0{index + 1}</div>
               <p className="role-years">{item.years}</p>
-              <div>
-                <h3>{item.company}</h3>
-                <p className="role-title">{item.role}</p>
-              </div>
+              <div className="role-name"><h3>{item.company}</h3><p>{item.role}</p></div>
               <div className="role-detail">
                 <p>{item.description}</p>
-                <ul aria-label={`${item.company} technologies`}>
-                  {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                </ul>
+                <ul aria-label={`${item.company} technologies`}>{item.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
               </div>
             </article>
           ))}
@@ -125,26 +121,24 @@ export default function Home() {
       </section>
 
       <section className="skills">
-        <p className="section-label">D / Working set</p>
+        <div className="skill-intro"><span className="section-code">D.004 — Working set</span><p>Tools change.<br />Good judgment compounds.</p></div>
         <div className="skill-list">
-          {skillGroups.map(([label, items]) => (
-            <div className="skill-row" key={label}><span>{label}</span><p>{items}</p></div>
+          {skillGroups.map(([label, items], index) => (
+            <div className="skill-row" key={label}><b>0{index + 1}</b><span>{label}</span><p>{items}</p></div>
           ))}
         </div>
       </section>
 
       <section className="contact">
-        <p className="section-label">E / Contact</p>
-        <h2>Have something<br />complex? <em>Good.</em></h2>
-        <a className="email" href="mailto:a.sulzhyk@gmail.com">a.sulzhyk@gmail.com <span>↗</span></a>
-        <div className="contact-footer">
-          <p>Senior Frontend Engineer<br />Based in Kraków, working globally.</p>
-          <div>
-            <a href="https://www.linkedin.com/in/sulzh" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a href="https://github.com/sulzh" target="_blank" rel="noreferrer">GitHub ↗</a>
-          </div>
-          <p className="copyright">© {new Date().getFullYear()} Andrii Sulzhyk</p>
-        </div>
+        <div className="contact-pattern" aria-hidden="true" />
+        <span className="section-code">E.005 — Next movement</span>
+        <h2>Let’s build the<br /><em>clear version.</em></h2>
+        <a className="email" href="mailto:a.sulzhyk@gmail.com"><span>a.sulzhyk@gmail.com</span><b>↗</b></a>
+        <footer>
+          <p>Senior Frontend Engineer<br />Kraków / working globally</p>
+          <div><a href="https://www.linkedin.com/in/sulzh" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/sulzh" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+          <p>© 2026 Andrii Sulzhyk<br />All systems ready</p>
+        </footer>
       </section>
     </main>
   );
