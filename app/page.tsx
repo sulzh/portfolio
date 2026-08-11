@@ -130,7 +130,6 @@ export default function Home() {
       </section>
 
       <section className="contact">
-        <div className="contact-pattern" aria-hidden="true" />
         <span className="section-code">E.005 — Next movement</span>
         <h2>Let’s build the<br /><em>clear version.</em></h2>
         <a className="email" href="mailto:a.sulzhyk@gmail.com"><span>a.sulzhyk@gmail.com</span><b>↗</b></a>
