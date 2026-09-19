@@ -1,0 +1,74 @@
+.form {
+  position: relative;
+}
+.row {
+  margin-bottom: 26px;
+}
+.row label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.row input,
+.row textarea {
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid #999a91;
+  background: transparent;
+  border-radius: 0;
+  color: var(--ink);
+  font-size: 18px;
+}
+.row textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+.row input::placeholder,
+.row textarea::placeholder {
+  color: var(--muted);
+}
+.form button {
+  width: 100%;
+  background: var(--accent);
+  border: 0;
+  color: white;
+  padding: 17px 22px;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 2px;
+  font-size: 16px;
+}
+.form button:hover:not(:disabled) {
+  background: #2444c7;
+}
+.form button:disabled {
+  background: #deded7;
+  color: #62625e;
+  cursor: not-allowed;
+}
+.note,
+.error,
+.success {
+  font-size: 14px;
+  margin-top: 14px;
+}
+.note {
+  color: var(--muted);
+}
+.note a {
+  text-decoration: underline;
+}
+.error {
+  color: #a02929;
+}
+.success {
+  color: #28643f;
+}
+.honey {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

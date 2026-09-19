@@ -1,28 +1,49 @@
 import type { Metadata } from "next";
-import { DM_Sans, Instrument_Serif } from "next/font/google";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const sans = DM_Sans({ variable: "--font-sans", subsets: ["latin"] });
-const serif = Instrument_Serif({ variable: "--font-serif", weight: "400", subsets: ["latin"] });
+const origin = siteUrl();
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://andrii-sulzhyk-portfolio.a-sulzhyk.chatgpt.site"),
+  ...(origin
+    ? { metadataBase: new URL(origin), alternates: { canonical: origin } }
+    : {}),
   title: "Andrii Sulzhyk — Senior Frontend Engineer",
-  description: "Senior Frontend Engineer building clear, reliable interfaces for complex products in fintech, healthcare, and e-commerce.",
+  description:
+    "Software Engineer building production web applications with React, TypeScript, and Node.js across fintech, SaaS, and data visualization.",
+  icons: { icon: "/favicon.svg" },
   openGraph: {
     title: "Andrii Sulzhyk — Senior Frontend Engineer",
-    description: "Complexity, made clear.",
+    description: "Product engineering. React & TypeScript. Fintech & SaaS.",
     type: "website",
-    images: [{ url: "/og.png", width: 1672, height: 941, alt: "Andrii Sulzhyk — Senior Frontend Engineer" }],
+    ...(origin
+      ? {
+          url: origin,
+          images: [
+            {
+              url: "/og.png",
+              width: 1672,
+              height: 941,
+              alt: "Andrii Sulzhyk — Senior Frontend Engineer",
+            },
+          ],
+        }
+      : {}),
   },
   twitter: {
-    card: "summary_large_image",
+    card: origin ? "summary_large_image" : "summary",
     title: "Andrii Sulzhyk — Senior Frontend Engineer",
-    description: "Complexity, made clear.",
-    images: ["/og.png"],
+    description: "Product engineering. React & TypeScript. Fintech & SaaS.",
+    ...(origin ? { images: ["/og.png"] } : {}),
   },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={`${sans.variable} ${serif.variable}`}>{children}</body></html>;
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
 }

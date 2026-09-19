@@ -38,3 +38,8 @@ yarn-error.log*
 /.wrangler/
 /outputs/
 /work/
+
+!.env.example
+/test-results/
+/playwright-report/
+*.tsbuildinfo
