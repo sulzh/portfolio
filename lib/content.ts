@@ -182,7 +182,7 @@ export const projects: Project[] = [
       height: 983,
     },
     company: "Rail · acquired by Ripple",
-    title: "Building fintech infrastructure at Rail",
+    title: "Building fintech applications at Rail",
     role: "Senior Frontend Engineer",
     period: "December 2022 – July 2026",
     description:
@@ -231,9 +231,9 @@ export const projects: Project[] = [
     role: "Frontend Developer",
     period: "November 2018 – November 2022",
     description:
-      "React applications for bioengineering research and knowledge-management platforms.",
+      "Contributed to React application for NDA bioengineering research and knowledge-management platform.",
     contributions: [
-      "Developed React applications for bioengineering research and knowledge-management platforms serving scientific users.",
+      "Worked on React application for bioengineering research and knowledge-management platform serving scientific users.",
       "Designed and implemented complex data visualization experiences using D3.js, including: force-directed graphs; heatmaps; hierarchical tree visualizations; line charts; pie charts; custom SVG-based scientific diagrams.",
       "Built reusable visualization components capable of rendering large biological datasets while maintaining smooth interaction and performance.",
       "Collaborated with managers and backend engineers to transform complex domain data into intuitive interactive user experiences.",

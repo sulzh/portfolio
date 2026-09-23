@@ -112,7 +112,7 @@ export default function Home() {
             ))}
           </div>
           <div className={styles.additional}>
-            <h3>Additional selected freelance work</h3>
+            <h3>Additional freelance work</h3>
             {additionalWork.map((w, i) => (
               <article key={`${w.title}-${i}`}>
                 <span>0{i + 1}</span>
