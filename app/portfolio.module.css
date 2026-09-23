@@ -433,6 +433,11 @@
     transform: translateY(0);
   }
 }
+@media (min-width: 768px) {
+  .project:nth-of-type(even) > .projectText {
+    order: -1;
+  }
+}
 @media (min-width: 1600px) {
   .heroTitle {
     font-size: 95px;
