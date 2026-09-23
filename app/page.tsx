@@ -3,10 +3,7 @@ import Hero from "./components/Hero";
 import Skills from "./components/Skills";
 import ContactForm from "./ContactForm";
 import { profile, projects, additionalWork } from "@/lib/content";
-import { contactConfigured } from "@/lib/contact";
 import styles from "./portfolio.module.css";
-
-export const dynamic = "force-dynamic";
 
 export default function Home() {
   return (
@@ -153,7 +150,7 @@ export default function Home() {
                 {profile.email} ↗
               </a>
             </div>
-            <ContactForm configured={contactConfigured()} />
+            <ContactForm />
           </div>
         </section>
       </main>

@@ -266,7 +266,6 @@ export default function Skills() {
     };
   }, [nodes, activeView]);
 
-  const current = skillNodes.find((n) => n.id === selected)!;
   const related = new Set([
     selected,
     ...skillLinks

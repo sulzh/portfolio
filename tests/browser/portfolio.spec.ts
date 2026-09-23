@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { heroTitles, projects } from "../../lib/content";
 for (const width of [360, 768, 1440])
   test(`layout and content at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -13,15 +14,10 @@ for (const width of [360, 768, 1440])
       ),
     ).toBe(true);
     const titles = await page.locator("#projects article h3").allTextContents();
-    expect(titles).toEqual([
-      "Fintech applications",
-      "Scientific data visualization",
-      "E-commerce experiences",
-      "HTML5 games & web",
-    ]);
+    expect(titles).toEqual(projects.map((project) => project.title));
     await expect(
       page.getByRole("button", { name: "Send message" }),
-    ).toBeEnabled();
+    ).toBeDisabled();
     await page.getByRole("button", { name: "List", exact: true }).click();
     await expect(
       page.getByRole("heading", { name: "Frontend", exact: true }),
@@ -48,7 +44,7 @@ for (const width of [360, 768, 1440])
     });
   });
 for (const width of [360, 768, 1440]) {
-  test(`hero keeps Engineering fixed and loops through Product back to Frontend at ${width}px`, async ({
+  test(`hero keeps Engineering fixed and cycles through configured titles at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -58,10 +54,10 @@ for (const width of [360, 768, 1440]) {
     const stage = page.locator("[data-phase]");
     const prefix = stage.locator("[class*=titleVisible]");
     const suffix = page.locator("h1 [class*=titleSuffix]");
-    await expect(prefix).toHaveText("Frontend");
+    await expect(prefix).toHaveText(heroTitles.steps[0].prefix);
     await page.getByRole("button", { name: "Pause title animation" }).click();
     await page.clock.fastForward(10000);
-    await expect(prefix).toHaveText("Frontend");
+    await expect(prefix).toHaveText(heroTitles.steps[0].prefix);
     await page.getByRole("button", { name: "Resume title animation" }).click();
     const position = await suffix.boundingBox();
     const height = (await page.locator("h1").boundingBox())!.height;
@@ -78,36 +74,30 @@ for (const width of [360, 768, 1440]) {
       expect(position!.x + position!.width).toBeLessThanOrEqual(width);
       await page.clock.fastForward(800);
     }
-    expect([...seen.keys()]).toEqual([
-      "Frontend",
-      "Full stack",
-      "AI",
-      "Software",
-      "Product",
-    ]);
+    expect([...seen.keys()]).toEqual(
+      heroTitles.steps.map((step) => step.prefix),
+    );
     const colors = [...seen.values()];
     for (let i = 1; i < colors.length; i++)
       expect(colors[i]).not.toBe(colors[i - 1]);
-    expect(sequence.slice(0, 6)).toEqual([
-      "Frontend",
-      "Full stack",
-      "AI",
-      "Software",
-      "Product",
-      "Frontend",
+    expect(sequence.slice(0, heroTitles.steps.length + 1)).toEqual([
+      ...heroTitles.steps.map((step) => step.prefix),
+      heroTitles.steps[0].prefix,
     ]);
     await expect(
       page.getByRole("button", { name: "Pause title animation" }),
     ).toBeEnabled();
   });
 }
-test("reduced motion shows final Product Engineering without animation", async ({
+test("reduced motion shows the final title without animation", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.getByText("Motion reduced", { exact: true })).toBeVisible();
-  await expect(page.locator("[class*=titleVisible]")).toHaveText("Product");
+  await expect(page.locator("[class*=titleVisible]")).toHaveText(
+    heroTitles.steps.at(-1)!.prefix,
+  );
   await expect(page.locator("h1 [class*=titleSuffix]")).toHaveText(
     "Engineering",
   );
@@ -120,6 +110,7 @@ test("graph supports mobile taps and resizing", async ({ browser }) => {
   const context = await browser.newContext({
     viewport: { width: 360, height: 800 },
     hasTouch: true,
+    reducedMotion: "reduce",
   });
   const page = await context.newPage();
   await page.goto("/");
@@ -137,6 +128,13 @@ test("graph supports mobile taps and resizing", async ({ browser }) => {
 test("contact submitting, success, and errors preserve fields", async ({
   page,
 }) => {
+  await page.route("**/api/contact", async (route) => {
+    if (route.request().method() === "GET") {
+      await route.fulfill({ json: { configured: true } });
+    } else {
+      await route.fallback();
+    }
+  });
   await page.goto("/");
   await page.getByLabel("Name", { exact: true }).fill("Test Visitor");
   await page.getByLabel("Email", { exact: true }).fill("visitor@example.com");

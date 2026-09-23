@@ -43,3 +43,6 @@ yarn-error.log*
 /test-results/
 /playwright-report/
 *.tsbuildinfo
+
+.dev.vars*
+!.dev.vars.example

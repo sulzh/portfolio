@@ -1,6 +1,5 @@
 import { test, afterEach, mock } from "node:test";
 import assert from "node:assert/strict";
-import nodemailer from "nodemailer";
 import {
   createContactHandler,
   rateLimit,
@@ -9,11 +8,8 @@ import {
 } from "../lib/contact";
 const env = {
   NODE_ENV: "test",
-  SMTP_HOST: "smtp.invalid",
-  SMTP_PORT: "587",
-  SMTP_USER: "test",
-  SMTP_PASS: "test",
-  SMTP_FROM: "portfolio@example.com",
+  RESEND_API_KEY: "fake-key",
+  CONTACT_FROM: "portfolio@example.com",
   CONTACT_TO: "owner@example.com",
 };
 const valid = {
@@ -29,7 +25,7 @@ const request = (body: unknown, extra: Record<string, string> = {}) =>
     body: JSON.stringify(body),
   });
 afterEach(() => mock.restoreAll());
-test("valid contact waits for mock SMTP acceptance", async () => {
+test("valid contact waits for mock email API acceptance", async () => {
   let sent = false;
   const handler = createContactHandler({
     env,
@@ -85,11 +81,11 @@ test("missing config is unavailable, never success", async () => {
   assert.equal(response.status, 503);
   assert.equal((await response.json()).ok, false);
 });
-test("SMTP exception and rejection preserve failure", async () => {
+test("email API exception and rejection preserve failure", async () => {
   for (const send of [
     async () => false,
     async () => {
-      throw new Error("SMTP failed");
+      throw new Error("email API failed");
     },
   ]) {
     const response = await createContactHandler({
@@ -101,7 +97,7 @@ test("SMTP exception and rejection preserve failure", async () => {
     assert.equal((await response.json()).ok, false);
   }
 });
-test("rate limit returns 429 with retry information before SMTP", async () => {
+test("rate limit returns 429 with retry information before email API", async () => {
   let sent = false;
   const response = await createContactHandler({
     env,
@@ -186,30 +182,88 @@ test("durable limiter uses atomic increment with expiry", async () => {
     false,
   );
 });
-test("SMTP adapter uses configured sender/recipient and visitor Reply-To", async () => {
-  let message: Record<string, unknown> = {};
-  mock.method(
-    nodemailer,
-    "createTransport",
-    (options: Record<string, unknown>) => {
-      assert.equal(options.requireTLS, true);
-      return {
-        sendMail: async (m: Record<string, unknown>) => {
-          message = m;
-          return { accepted: ["owner@example.com"] };
-        },
-      };
-    },
-  );
+test("Resend adapter uses server sender and recipient with visitor reply_to", async () => {
+  mock.method(globalThis, "fetch", async (url: string, init: RequestInit) => {
+    assert.equal(url, "https://api.resend.com/emails");
+    assert.equal(
+      (init.headers as Record<string, string>).Authorization,
+      "Bearer fake-key",
+    );
+    const message = JSON.parse(String(init.body));
+    assert.equal(message.from, env.CONTACT_FROM);
+    assert.deepEqual(message.to, [env.CONTACT_TO]);
+    assert.equal(message.reply_to, valid.email);
+    assert.match(message.text, /product engineering/);
+    return Response.json({ id: "message-id" });
+  });
   assert.equal(await sendContact(valid, env), true);
-  assert.equal(message.from, env.SMTP_FROM);
-  assert.equal(message.to, env.CONTACT_TO);
-  assert.equal(message.replyTo, valid.email);
-  assert.match(String(message.text), /product engineering/);
 });
-test("SMTP adapter does not treat an unaccepted recipient as sent", async () => {
-  mock.method(nodemailer, "createTransport", () => ({
-    sendMail: async () => ({ accepted: [] }),
-  }));
-  assert.equal(await sendContact(valid, env), false);
+test("Resend rejection or missing message ID is not success", async () => {
+  for (const response of [
+    Response.json({ error: "rejected" }, { status: 403 }),
+    Response.json({}),
+  ]) {
+    mock.method(globalThis, "fetch", async () => response);
+    assert.equal(await sendContact(valid, env), false);
+  }
+});
+
+test("Pages Function checks runtime config and fails closed without secrets", async () => {
+  const { onRequest } = await import("../functions/api/contact");
+  const status = await onRequest({
+    request: new Request("https://example.com/api/contact"),
+    env: {},
+  });
+  assert.deepEqual(await status.json(), { configured: false });
+  assert.equal(status.headers.get("Cache-Control"), "no-store");
+  assert.equal(
+    (await onRequest({ request: request(valid), env: {} })).status,
+    503,
+  );
+  assert.equal(
+    (
+      await onRequest({
+        request: new Request("https://example.com/api/contact", {
+          method: "DELETE",
+        }),
+        env: {},
+      })
+    ).status,
+    405,
+  );
+});
+test("Pages Function uses Cloudflare IP and Resend with runtime bindings", async () => {
+  const { onRequest } = await import("../functions/api/contact");
+  const runtime = {
+    ...env,
+    UPSTASH_REDIS_REST_URL: "https://redis.invalid",
+    UPSTASH_REDIS_REST_TOKEN: "fake",
+  };
+  let calls = 0;
+  mock.method(globalThis, "fetch", async (url: string) => {
+    calls++;
+    return url === runtime.UPSTASH_REDIS_REST_URL
+      ? Response.json({ result: 1 })
+      : Response.json({ id: "sent" });
+  });
+  assert.equal(
+    (
+      await onRequest({
+        request: request(valid, { "x-real-ip": "192.0.2.1" }),
+        env: runtime,
+      })
+    ).status,
+    503,
+  );
+  assert.equal(calls, 0);
+  assert.equal(
+    (
+      await onRequest({
+        request: request(valid, { "CF-Connecting-IP": "192.0.2.1" }),
+        env: runtime,
+      })
+    ).status,
+    200,
+  );
+  assert.equal(calls, 2);
 });
