@@ -1,6 +1,6 @@
-# Andrii Sulzhyk — portfolio
+# Portfolio
 
-A local-first Next.js App Router portfolio built with React, TypeScript, Node.js, D3 force simulation, CSS Modules, and Nodemailer. No messages are stored, and there is no CMS, account system, or analytics integration.
+A local-first Next.js App Router portfolio built with React, TypeScript, Node.js, D3 force simulation, CSS Modules, and Nodemailer. No messages are stored, and there is no CMS, account system.
 
 ## Run
 
@@ -38,18 +38,7 @@ Edit `lib/content.ts` for the profile, titles, skills, graph connections, chrono
 
 Put a real screenshot in `public/projects/`, then add an `image` object to the relevant project:
 
-```ts
-image: {
-  src: '/projects/rail.webp',
-  alt: 'Describe the actual interface shown in this screenshot',
-  width: 1600,
-  height: 1200,
-}
-```
-
 No component edits are needed. Without an image, the site displays a clearly labelled neutral placeholder. Only use material you are allowed to share.
-
-The downloadable résumé is the original supplied PDF at `public/Andrii_Sulzhyk_Software_Engineer_CV.pdf`. Replace that file to update it. The existing social preview at `public/og.png` was preserved; it is included in metadata only when `SITE_URL` is configured.
 
 Theme tokens live in `app/globals.css`; layout styles in `app/portfolio.module.css`. Fonts are bundled locally, with no runtime Google Fonts request.
 

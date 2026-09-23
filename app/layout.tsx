@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   ...(origin
     ? { metadataBase: new URL(origin), alternates: { canonical: origin } }
     : {}),
-  title: "Andrii Sulzhyk — Senior Frontend Engineer",
+  title: "Andrii Sulzhyk | Software Engineer",
   description:
     "Software Engineer building production web applications with React, TypeScript, and Node.js across fintech, SaaS, and data visualization.",
   icons: { icon: "/favicon.svg" },
   openGraph: {
-    title: "Andrii Sulzhyk — Senior Frontend Engineer",
+    title: "Andrii Sulzhyk | Software Engineer",
     description: "Product engineering. React & TypeScript. Fintech & SaaS.",
     type: "website",
     ...(origin
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
               url: "/og.png",
               width: 1672,
               height: 941,
-              alt: "Andrii Sulzhyk — Senior Frontend Engineer",
+              alt: "Andrii Sulzhyk | Software Engineer",
             },
           ],
         }
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: origin ? "summary_large_image" : "summary",
-    title: "Andrii Sulzhyk — Senior Frontend Engineer",
+    title: "Andrii Sulzhyk | Software Engineer",
     description: "Product engineering. React & TypeScript. Fintech & SaaS.",
     ...(origin ? { images: ["/og.png"] } : {}),
   },

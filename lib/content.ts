@@ -39,8 +39,8 @@ export const heroTitles = {
 };
 
 export const profile: Profile = {
-  name: "Andrii Sulzhyk",
-  location: "Kraków, Poland",
+  name: "Sulzh",
+  location: "",
   email: "a.sulzhyk@gmail.com",
   titles: heroTitles.steps.map(({ prefix }) => `${prefix} ${heroTitles.suffix}`),
   summary: [
@@ -296,7 +296,7 @@ export const additionalWork = [
   {
     title: "NDA Project",
     description:
-      "Production Next.js corporate website website: design, architecture, responsive UI, deployment, and SEO.",
+      "Developed production Next.js corporate website including: design, architecture, responsive UI, deployment, and SEO.",
   },
   {
     title: "Beforis",
@@ -306,6 +306,6 @@ export const additionalWork = [
   {
     title: "Twin Win Games",
     description:
-      "Created and maintained a company corporate WordPress website. Built real-time player interactions in collaboration with artists, product managers, and backend developers.",
+      "Created and maintained a company corporate WordPress website. Built HTML5 player interactions in collaboration with artists, product managers, and backend developers.",
   }
 ];
