@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#315bff"/><text x="32" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="bold" letter-spacing="-3" fill="white">AS</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="AS">
+  <defs>
+    <radialGradient id="halo" cx="28%" cy="57%" r="82%">
+      <stop offset="0" stop-color="#030b18"/>
+      <stop offset=".42" stop-color="#06132e"/>
+      <stop offset=".59" stop-color="#164aff"/>
+      <stop offset=".72" stop-color="#8eafff"/>
+      <stop offset=".87" stop-color="#dce9fc"/>
+      <stop offset="1" stop-color="#e8f0fc"/>
+    </radialGradient>
+    <clipPath id="corners"><rect width="64" height="64" rx="13"/></clipPath>
+  </defs>
+  <g clip-path="url(#corners)">
+    <rect width="64" height="64" fill="url(#halo)"/>
+    <path d="M50 0v64M43 20h21" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".6" stroke-dasharray="1.5 2"/>
+    <g fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 44 19 21 28 44M13.1 36h11.8"/>
+      <path d="M51 24c-3-3.5-14-4.5-16 2-2 7 16 5 16 12 0 8-13 9-18 3"/>
+    </g>
+  </g>
+</svg>
