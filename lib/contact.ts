@@ -1,6 +1,3 @@
-import nodemailer from "nodemailer";
-import { createHash } from "node:crypto";
-
 export type ContactInput = {
   name: string;
   email: string;
@@ -22,13 +19,10 @@ type Dependencies = {
 const emailPattern = /^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/;
 const localLimits = new Map<string, { count: number; until: number }>();
 
-export function contactConfigured(env: Env = process.env) {
+export function contactConfigured(env: Env = {}) {
   return Boolean(
-    env.SMTP_HOST &&
-    env.SMTP_PORT &&
-    env.SMTP_USER &&
-    env.SMTP_PASS &&
-    env.SMTP_FROM &&
+    env.RESEND_API_KEY &&
+    env.CONTACT_FROM &&
     emailPattern.test(env.CONTACT_TO || "a.sulzhyk@gmail.com") &&
     (env.NODE_ENV !== "production" ||
       (env.UPSTASH_REDIS_REST_URL &&
@@ -37,10 +31,7 @@ export function contactConfigured(env: Env = process.env) {
   );
 }
 
-export async function rateLimit(
-  key: string,
-  env: Env = process.env,
-): Promise<boolean> {
+export async function rateLimit(key: string, env: Env = {}): Promise<boolean> {
   if (env.UPSTASH_REDIS_REST_URL && env.UPSTASH_REDIS_REST_TOKEN) {
     const script =
       "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],900) end; return n";
@@ -69,32 +60,25 @@ export async function rateLimit(
   return entry.count <= 5;
 }
 
-export async function sendContact(input: ContactInput, env: Env = process.env) {
-  const port = Number(env.SMTP_PORT);
-  if (!Number.isInteger(port) || port < 1 || port > 65535)
-    throw new Error("Invalid SMTP port");
-  const transport = nodemailer.createTransport({
-    host: env.SMTP_HOST,
-    port,
-    secure: port === 465,
-    requireTLS: port !== 465,
-    auth: { user: env.SMTP_USER, pass: env.SMTP_PASS },
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 15000,
+export async function sendContact(input: ContactInput, env: Env = {}) {
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: env.CONTACT_FROM,
+      to: [env.CONTACT_TO || "a.sulzhyk@gmail.com"],
+      reply_to: input.email,
+      subject: `Portfolio inquiry from ${input.name}`,
+      text: `${input.message}\n\nName: ${input.name}\nEmail: ${input.email}`,
+    }),
+    signal: AbortSignal.timeout(15000),
   });
-  const to = env.CONTACT_TO || "a.sulzhyk@gmail.com";
-  const result = await transport.sendMail({
-    from: env.SMTP_FROM,
-    to,
-    replyTo: input.email,
-    subject: `Portfolio inquiry from ${input.name}`,
-    text: `${input.message}\n\nName: ${input.name}\nEmail: ${input.email}`,
-  });
-  return result.accepted.some(
-    (address) =>
-      typeof address === "string" && address.toLowerCase() === to.toLowerCase(),
-  );
+  if (!response.ok) return false;
+  const result = (await response.json()) as { id?: unknown };
+  return typeof result.id === "string" && result.id.length > 0;
 }
 
 async function readBody(request: Request) {
@@ -116,12 +100,18 @@ async function readBody(request: Request) {
   } finally {
     reader.releaseLock();
   }
-  return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return JSON.parse(new TextDecoder().decode(bytes));
 }
 
 export function createContactHandler(deps: Dependencies = {}) {
   return async function POST(request: Request) {
-    const env = deps.env ?? process.env;
+    const env = deps.env ?? {};
     const reply = (status: number, result: ContactResult) =>
       Response.json(result, {
         status,
@@ -203,9 +193,13 @@ export function createContactHandler(deps: Dependencies = {}) {
         message:
           "The form is temporarily unavailable. Please email me directly.",
       });
-    const key = createHash("sha256")
-      .update(ip || "local-development")
-      .digest("hex");
+    const digest = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(ip || "local-development"),
+    );
+    const key = Array.from(new Uint8Array(digest), (byte) =>
+      byte.toString(16).padStart(2, "0"),
+    ).join("");
     try {
       if (!(await (deps.limit ? deps.limit(key) : rateLimit(key, env))))
         return reply(429, {

@@ -1,8 +1,8 @@
 # Portfolio
 
-A local-first Next.js App Router portfolio built with React, TypeScript, Node.js, D3 force simulation, CSS Modules, and Nodemailer. No messages are stored, and there is no CMS, account system.
+Next.js App Router portfolio exported as static HTML for Cloudflare Pages. React interactions and animations run in the browser. The contact endpoint is a Pages Function that sends mail through Resend's HTTPS API and limits submissions with Upstash Redis.
 
-## Run
+## Local development
 
 Node.js 22.13+ and npm are required.
 
@@ -12,61 +12,71 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open http://127.0.0.1:3000. SMTP configuration is optional for previewing: without it, the form is disabled and a direct email link remains available.
+Open http://127.0.0.1:3000. Next.js dev supports Fast Refresh but does not run Pages Functions, so the contact form is disabled there. Use `npm run dev:poll` if file watching requires polling.
 
-### Hot reload / Fast Refresh
-
-Use `npm run dev` while editing the site. Next.js watches React/TypeScript and CSS files and updates the browser automatically on save. React component state is preserved when Fast Refresh can safely do so; some changes require an automatic full reload.
-
-If your filesystem does not reliably emit file-change events (for example, a mounted volume), stop the dev server and run `npm run dev:poll`. This uses Webpack with a one-second polling interval. It needs no additional dependencies. Both commands use http://127.0.0.1:3000; run only one at a time.
-
-`npm start` serves the production build and does not hot-reload source changes. Restart the development server after changing its command or environment configuration.
+To preview the full Cloudflare application:
 
 ```sh
-npm run typecheck
-npm run lint
-npm test
+cp .dev.vars.example .dev.vars
+# Fill in runtime credentials in .dev.vars if testing real delivery.
 npm run build
 npm start
 ```
 
-Browser tests: `npx playwright install chromium` once, then `npm run build && npm run test:e2e`. They launch the production build on port 3100 with fake configuration and intercept form requests; no actual email is sent. They cover 360/768/1440 px, overflow, project ordering, PDF downloads, graph/list controls, keyboard/touch, reduced motion, animation cycling and pause. Screenshots are written to ignored `test-results/`. Tests use an isolated browser, not your everyday browser session.
+Wrangler prints the local URL (normally http://127.0.0.1:8788). This serves `out/` and the Pages Function. Rebuild after UI changes. Without mail/Redis credentials the form remains disabled. Submitting with real credentials sends a real email.
 
-## Content and screenshots
+## Deploy to Cloudflare Pages
 
-Edit `lib/content.ts` for the profile, titles, skills, graph connections, chronological projects, and social links. Dates describe employment periods. Undated freelance work is deliberately outside that chronology.
+Connect this repository through **Workers & Pages → Create application → Pages → Import an existing Git repository**.
 
-Put a real screenshot in `public/projects/`, then add an `image` object to the relevant project:
+| Setting | Value |
+| --- | --- |
+| Framework preset | Next.js (Static HTML Export) |
+| Build command | `npm run build` |
+| Build output directory | `out` |
+| Root directory | Leave empty |
 
-No component edits are needed. Without an image, the site displays a clearly labelled neutral placeholder. Only use material you are allowed to share.
+Set `SITE_URL` to the canonical public origin, e.g. `https://your-portfolio.pages.dev`, before the build. It controls canonical metadata, sitemap, and robots. Without it the site discourages indexing. Rebuild after changing it or adding a custom domain.
 
-Theme tokens live in `app/globals.css`; layout styles in `app/portfolio.module.css`. Fonts are bundled locally, with no runtime Google Fonts request.
+The root `functions/api/contact.ts` is deployed automatically by the Pages Git integration. `public/_routes.json` restricts Function execution to `/api/*`; other assets are served statically. Do not deploy just the `out` folder through dashboard drag-and-drop: that does not compile the Function. For CLI deployment, authenticate Wrangler and run `npm run pages:deploy` (creates a production deployment; use only when ready). The Wrangler project name is `portfolio`; change it to your Pages project name if needed.
 
-## Contact endpoint
+### Contact form configuration
 
-`POST /api/contact` accepts JSON `{ name, email, message, website }`; `website` is an empty honeypot. Name: 2–100 characters; email: valid, max 254; message: 10–5,000; request body: max 16 KiB. Responses have `{ ok, message, errors? }` with 200, 400, 403, 415, 429, 502, or 503 status codes. Success is returned only when SMTP accepts the configured recipient. The user email is Reply-To, never the sender. Fields remain filled after an error.
+In the Pages project's **Settings → Variables and Secrets**, configure these runtime bindings for Production (and separately for Preview if desired):
 
-Configure SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM, and optionally CONTACT_TO (defaults to a.sulzhyk@gmail.com). SMTP_FROM must be a verified sender on your mail provider. Port 465 uses TLS; other ports require STARTTLS. Secrets must remain server-side and must never use NEXT_PUBLIC_ prefixes.
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Secret API key with permission to send email |
+| `CONTACT_FROM` | Sender address on a domain verified with Resend |
+| `CONTACT_TO` | Recipient; defaults to `a.sulzhyk@gmail.com` |
+| `UPSTASH_REDIS_REST_URL` | Upstash Redis REST endpoint |
+| `UPSTASH_REDIS_REST_TOKEN` | Secret Redis REST token |
+| `SITE_URL` | Canonical site origin; also needed at build time |
 
-Production also requires UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN and RATE_LIMIT_IP_HEADER. The limiter atomically allows five attempts per 15 minutes per SHA-256-hashed client IP. Redis stores only short-lived counters, not message contents or raw IP addresses. If the limiter is unavailable, sending fails closed. Development uses a process-local limiter.
+Use a Resend account and verified sender domain. Its test sender is subject to provider recipient restrictions. SMTP credentials are no longer used. Secret values must never use a `NEXT_PUBLIC_` prefix or be committed. Apply a new deployment after changing Cloudflare bindings.
 
-RATE_LIMIT_IP_HEADER must name a single-IP header that your hosting proxy overwrites. Configure the reverse proxy to replace the header and prevent direct access to the Node.js server. Never trust a freely supplied X-Forwarded-For value. Configure the hosting proxy's own request/body/time limits as well.
+The browser calls `GET /api/contact` to check readiness at runtime; this returns only a boolean and is not cached. `POST /api/contact` validates JSON, limits bodies to 16 KiB, and allows five attempts per 15 minutes per hashed client IP. The Function uses Cloudflare's `CF-Connecting-IP` header, requires the durable limiter, and fails closed on missing configuration or Redis errors. Success means Resend accepted the message, not a guarantee of inbox delivery. No message content is stored in Redis; the mail provider processes message content for delivery.
 
-Set SITE_URL to the public canonical origin before the production build. Without it, canonical URLs and social image URLs are omitted, sitemap is empty, and robots disallows indexing. Restart after changing runtime secrets; rebuild after changing SITE_URL.
+## Content and images
 
-## Runtime and existing Sites configuration
+Edit `lib/content.ts`. Project pictures are in `public/projects/`; add their path, alt text and dimensions to the project. Images are served directly with `images.unoptimized`, because Pages has no Next.js image optimizer. Compress large images before publishing. If replacing an image at the same URL produces stale CDN/browser content, rename the asset or version its URL.
 
-The requested SMTP implementation needs a **Node.js host with outbound SMTP access**; this is not a static export or a Cloudflare Worker application. The pre-existing Sites manifest, assets, Worker scaffold, and dependencies are preserved. Original Vinext commands remain under `sites:dev`, `sites:build`, and `sites:start` for reference, but are not a supported deployment path for the new SMTP endpoint. Do not deploy this version with those commands without a separate runtime adaptation.
+Theme tokens are in `app/globals.css`; layout styles are in `app/portfolio.module.css`. Fonts are bundled locally.
 
-The active TypeScript configuration checks the Next.js application and tests; inactive Worker/D1 scaffold files are excluded. The old `tests/rendered-html.test.mjs` checks a removed starter skeleton and is not part of the active test command.
+## Checks
 
-No site was published and no real email was sent. SMTP is tested with mocks; real provider delivery and production proxy/Redis wiring require configuration and a separately authorized delivery test.
+```sh
+npm test
+npm run typecheck
+npm run lint
+npm run build
+npm run test:e2e
+```
 
-## Validation completed
+Install Playwright Chromium once with `npx playwright install chromium` if needed. Browser tests use the Pages preview on port 3100 and mock contact submissions; no real mail is sent. Unit tests cover validation, Resend failures, rate limiting and the Pages Function's runtime bindings.
 
-- TypeScript, ESLint, formatting, and production Webpack build passed.
-- 20 server tests passed, including SMTP mocks, validation, abuse protection, and failure paths.
-- 7 Chromium tests passed against the production build, including 360/768/1440 px layouts, keyboard/touch graph interaction, hero cycling without height changes, pause, reduced motion, and mocked form responses.
-- Desktop and mobile screenshots were reviewed. The download matches the supplied résumé byte-for-byte.
-- `npm audit --omit=dev` reported zero production vulnerabilities. Retained legacy Sites development tooling was not migrated or security-remediated as part of this change.
-- Actual provider email delivery, production Redis/proxy integration, and other browser engines were not tested.
+## Legacy scaffold
+
+The existing `sites:*` scripts, `vite.config.ts`, Worker/D1 scaffold and Sites manifest belong to an earlier preview setup. They are not used for this Pages deployment. Use `build`, `start`, and optionally `pages:deploy` instead. If you previously ran a Sites build, remove its generated `.wrangler/deploy/config.json` redirect before using Pages; it points Wrangler to the old Worker configuration.
+
+References: [Cloudflare Pages static Next.js](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/), [Pages Functions](https://developers.cloudflare.com/pages/functions/), [Resend API](https://resend.com/docs/api-reference/emails/send-email).

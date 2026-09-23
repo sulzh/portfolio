@@ -1,8 +1,21 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import type { ContactResult } from "@/lib/contact";
 import styles from "./ContactForm.module.css";
-export default function ContactForm({ configured }: { configured: boolean }) {
+export default function ContactForm() {
+  const [configured, setConfigured] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/contact", { signal: controller.signal, cache: "no-store" })
+      .then(async (response) => {
+        if (response.ok) {
+          const data = await response.json();
+          setConfigured(data.configured === true);
+        }
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<ContactResult | null>(null);
   async function submit(event: FormEvent<HTMLFormElement>) {

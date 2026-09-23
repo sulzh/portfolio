@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local Pages preview. Configure these in Pages for production.
+RESEND_API_KEY=
+# Sender verified with Resend.
+CONTACT_FROM=
+CONTACT_TO=a.sulzhyk@gmail.com
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+SITE_URL=
