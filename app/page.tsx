@@ -17,8 +17,8 @@ export default function Home() {
       <header className={styles.header}>
         <a href="#top" className={styles.wordmark}>
           <Image
-            src="/avatar.jpg"
-            alt=""
+            src="/avatar.webp"
+            alt="avatar"
             width={48}
             height={48}
             sizes="(max-width: 767px) 40px, 48px"
@@ -170,7 +170,6 @@ export default function Home() {
           <span>
             © {new Date().getFullYear()} {profile.name}
           </span>
-          <span>{profile.location}</span>
           <a href="#top">Back to top ↑</a>
         </div>
       </footer>
