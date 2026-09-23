@@ -1,0 +1,286 @@
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.toolbar p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.toggle {
+  display: flex;
+  border: 1px solid var(--line);
+  padding: 3px;
+  border-radius: 30px;
+  flex-shrink: 0;
+}
+.toggle button {
+  border: 0;
+  background: none;
+  border-radius: 24px;
+  padding: 7px 18px;
+  font-size: 14px;
+}
+.skills[data-view="graph"] .graphButton,
+.skills[data-view="list"] .listButton {
+  background: var(--ink);
+  color: var(--paper);
+}
+.skills[data-view="auto"] .graphButton {
+  background: var(--ink);
+  color: var(--paper);
+}
+.canvas {
+  overflow: auto;
+  background: radial-gradient(circle, var(--line) 0.7px, transparent 0.8px);
+  background-size: 20px 20px;
+  margin-top: 20px;
+}
+.canvas svg {
+  display: block;
+  width: 100%;
+  min-width: 1200px;
+  height: auto;
+  min-height: 400px;
+}
+.link {
+  stroke: #d0d0c7;
+  stroke-width: 1;
+}
+.activeLink {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+.node {
+  cursor: pointer;
+}
+.skills .node:focus {
+  outline: none;
+}
+.node text {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  fill: var(--muted);
+}
+.node .dot {
+  fill: #96978d;
+  stroke: var(--paper);
+  stroke-width: 4;
+}
+.group .dot {
+  fill: var(--ink);
+}
+.group text {
+  font-weight: 650;
+  fill: var(--ink);
+}
+.root .dot {
+  fill: var(--accent);
+}
+.root text {
+  fill: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.related:not(.root) text {
+  fill: var(--accent);
+}
+.related .dot {
+  fill: var(--accent);
+}
+.node[aria-pressed="true"] text {
+  fill: var(--ink);
+}
+.node:focus-visible .dot {
+  stroke: var(--accent);
+  stroke-width: 6;
+}
+.detail {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  min-height: 74px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+.detail strong {
+  min-width: 185px;
+  font-weight: 500;
+  color: var(--accent);
+}
+.detail span {
+  color: var(--muted);
+}
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+.list {
+  display: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  margin-top: 32px;
+}
+.list article {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.list h3 {
+  font-size: 22px;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+.list h3 span {
+  display: block;
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0;
+  margin-top: 10px;
+}
+.list p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 16px 0;
+}
+.list ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+}
+.skills[data-view="list"] .graph {
+  display: none;
+}
+.skills[data-view="list"] .list {
+  display: grid;
+}
+@media (max-width: 767px) {
+  .toolbar {
+    align-items: start;
+  }
+  .toolbar p {
+    max-width: 160px;
+  }
+  .skills[data-view="auto"] .graph {
+    display: none;
+  }
+  .skills[data-view="auto"] .list {
+    display: grid;
+  }
+  .skills[data-view="auto"] .graphButton {
+    background: none;
+    color: var(--ink);
+  }
+  .skills[data-view="auto"] .listButton {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .list {
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 20px;
+  }
+  .canvas {
+    overflow: auto;
+  }
+  .canvas svg {
+    width: 1200px;
+    max-width: none;
+    min-height: 600px;
+  }
+  .detail {
+    flex-direction: column;
+    gap: 8px;
+    min-height: 120px;
+  }
+  .hint {
+    margin-top: 10px;
+  }
+  .toggle button {
+    padding: 7px 14px;
+  }
+}
+@media (max-width: 420px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.node text {
+  stroke: var(--paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  pointer-events: none;
+}
+.root text {
+  stroke: none;
+}
+.node .hitArea {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+}
+.node .halo {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+  opacity: 0.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: breathe 5s ease-in-out infinite;
+  pointer-events: none;
+}
+.particles {
+  fill: var(--accent);
+  pointer-events: none;
+}
+.link,
+.activeLink {
+  pointer-events: none;
+  transition:
+    stroke 250ms,
+    stroke-width 250ms;
+}
+.node .dot,
+.node text {
+  transition: fill 250ms;
+}
+.skills[data-entered="true"] .canvas svg {
+  animation: appear 900ms ease-out both;
+}
+.skills:not([data-running="true"]) .halo,
+.skills:not([data-running="true"]) .canvas svg {
+  animation-play-state: paused;
+}
+.skills[data-motion="reduced"] .halo {
+  animation: none;
+}
+.skills[data-motion="reduced"] .particles {
+  display: none;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.12;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.32;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
