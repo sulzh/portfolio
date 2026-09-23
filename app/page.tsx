@@ -16,7 +16,15 @@ export default function Home() {
       </a>
       <header className={styles.header}>
         <a href="#top" className={styles.wordmark}>
-          Andrii Sulzhyk
+          <Image
+            src="/avatar.jpg"
+            alt=""
+            width={48}
+            height={48}
+            sizes="(max-width: 767px) 40px, 48px"
+            className={styles.avatar}
+          />
+          <span className={styles.wordmarkName}>Andrii Sulzhyk</span>
         </a>
         <nav aria-label="Primary navigation">
           <a href="#skills">Skills</a>
@@ -29,21 +37,10 @@ export default function Home() {
       </header>
       <main id="main">
         <Hero />
-        <section className={styles.section} id="skills">
-          <div className={styles.sectionHead}>
-            <span className={styles.eyebrow}>01 / Skills</span>
-            <h2>
-              Connected skills.
-              <br />
-              <span>Complete products.</span>
-            </h2>
-          </div>
-          <Skills />
-        </section>
         <section className={styles.section} id="about">
           <div className={styles.about}>
             <div>
-              <span className={styles.eyebrow}>02 / About & selected work</span>
+              <span className={styles.eyebrow}>01 / About & selected work</span>
               <h2>
                 From complex
                 <br />
@@ -115,20 +112,26 @@ export default function Home() {
             ))}
           </div>
           <div className={styles.additional}>
-            <h3>Additional selected work</h3>
+            <h3>Additional selected freelance work</h3>
             {additionalWork.map((w, i) => (
-              <article key={w.title}>
+              <article key={`${w.title}-${i}`}>
                 <span>0{i + 1}</span>
                 <h4>{w.title}</h4>
                 <p>{w.description}</p>
               </article>
             ))}
           </div>
-          <p className={styles.early}>
-            <span>Before engineering</span> SEO Specialist / Internet Marketer
-            at Olshansky & Partners · August 2014 – August 2016. A foundation in
-            analytics, user acquisition, and technical SEO.
-          </p>
+        </section>
+        <section className={styles.section} id="skills">
+          <div className={styles.sectionHead}>
+            <span className={styles.eyebrow}>02 / Skills</span>
+            <h2>
+              Connected skills.
+              <br />
+              <span>Complete products.</span>
+            </h2>
+          </div>
+          <Skills />
         </section>
         <section className={`${styles.section} ${styles.contact}`} id="contact">
           <span className={styles.eyebrow}>03 / Contact</span>

@@ -31,11 +31,10 @@ export interface Project {
 export const heroTitles = {
   suffix: "Engineering",
   steps: [
-    { prefix: "Frontend", color: "#5608ca" },
-    { prefix: "Full stack", color: "#08757f" },
-    { prefix: "AI", color: "#8d8d8e" },
-    { prefix: "Software", color: "#eed622" },
     { prefix: "Product", color: "#315BFF" },
+    { prefix: "Frontend", color: "#fe7831" },
+    { prefix: "Software", color: "#02be83" },
+    { prefix: "Full stack", color: "#fec828" },    
   ],
 };
 
@@ -45,9 +44,11 @@ export const profile: Profile = {
   email: "a.sulzhyk@gmail.com",
   titles: heroTitles.steps.map(({ prefix }) => `${prefix} ${heroTitles.suffix}`),
   summary: [
-    "I’m a Software Engineer with 9 years of experience building customer-facing products across fintech, healthcare, and e-commerce. My core expertise is React and TypeScript, with hands-on experience in Node.js and Express.",
-    "At Rail, a fintech infrastructure startup acquired by Ripple, I joined as the first dedicated frontend engineer and built three production applications from the ground up. My work covered frontend architecture, complex operational workflows, authentication, API integrations, and end-to-end feature delivery.",
+    "I'm a product-minded Software Engineer with 9 years of experience turning complex requirements into production software across fintech, healthcare, and e-commerce.",
+    "My deepest expertise is in frontend engineering with React and TypeScript, but my work has increasingly extended across product decisions, API design and integration, backend services, architecture, and end-to-end delivery.",
+    "Most recently, I spent 3.5 years at Rail, a fintech infrastructure startup acquired by Ripple, I joined as the first dedicated frontend engineer and built three production applications from the ground up. My work covered frontend architecture, complex operational workflows, authentication, API integrations, and end-to-end feature delivery.",
     "I enjoy working across product, design, frontend, and backend boundaries to turn complex requirements into useful, reliable software.",
+    "Now I'm activeley expanding my knowledges to become a Product engineer & owner",
   ],
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/sulzh" },
@@ -68,23 +69,27 @@ export const skillGroups = [
     skills: [
       "React",
       "TypeScript",
-      "JavaScript",
-      "Next.js",
-      "Redux",
-      "RTK Query",
-      "TanStack",
-      "HTML",
-      "CSS",
-      "SCSS",
-      "Material UI",
       "React Native",
+      "Next.js",
+      "Architecture",
+      "State Management",
+      "Performance",
+      "Testing",
+      "Design Systems",
     ],
   },
   {
     name: "Backend & APIs",
     description:
       "Backend-for-frontend integrations, API communication, and secure authentication flows.",
-    skills: ["Node.js", "Express", "REST APIs", "OAuth/OIDC", "SSR", "PostgreSQL", "Backend API design"],
+    skills: [
+      "Node.js",
+      "Express",
+      "REST",
+      "API contracts",
+      "Authentication",
+      "Integrations",
+    ],
   },
   {
     name: "Data visualization",
@@ -93,32 +98,48 @@ export const skillGroups = [
     skills: [
       "D3.js",
       "SVG",
-      "Force-directed graphs",
+      "Canvas",
+      "Graphs",
       "Heatmaps",
       "Hierarchical trees",
+      "Boxplots",
     ],
   },
   {
-    name: "Delivery & Tools",
+    name: "Delivery & Architecture",
     description:
       "Version control, testing, continuous delivery, and design collaboration.",
-    skills: ["Git", "GitHub Actions", "Jest", "Webpack", "Figma"],
+    skills: [
+      "Technical design",
+      "CI/CD",
+      "Observability",
+      "Testing strategy",
+      "Release ownership",
+    ],
   },
   {
-    name: "Product",
+    name: "Product & UX",
     description:
       "Ownership across requirements, user experience, implementation, and production.",
     skills: [
+      "Product discovery",
+      "Requirements",
       "Feature ownership",
-      "Requirements clarification",
       "UX decisions",
-      "Complex business workflows",
+      "Iteration",
+      "SEO",
     ],
   },
   {
     name: "Currently expanding",
     description: "Actively developing deeper AI, backend and database expertise.",
-    skills: ["System Design", "SQL", "AI Engineering", "Backend Architecture", "Database Design"],
+    skills: [
+      "System Design",
+      "SQL",
+      "AI Engineering",
+      "Backend Architecture",
+      "Database Design",
+    ],
   },
 ];
 export const skillNodes: SkillNode[] = [
@@ -154,16 +175,27 @@ export const skillLinks: SkillLink[] = skillGroups.flatMap((g) => [
 export const projects: Project[] = [
   {
     id: "rail",
+    image: {
+      src: "/projects/rail.png",
+      alt: "Rail fintech project cover with blue abstract waves and labels for management, onboarding, and internal admin interfaces",
+      width: 983,
+      height: 983,
+    },
     company: "Rail · acquired by Ripple",
-    title: "Fintech applications",
+    title: "Building fintech infrastructure at Rail",
     role: "Senior Frontend Engineer",
     period: "December 2022 – July 2026",
     description:
-      "Three production React applications, built from the ground up for customers and internal teams.",
+      "Owned three production React applications, built from the ground up for customers and internal teams.",
     contributions: [
-      "Owned frontend architecture, API integrations, implementation, and production debugging as the first dedicated frontend engineer.",
-      "Built customer onboarding and operational workflows for transactions, counterparties, banking rails, deposits, withdrawals, and compliance.",
-      "Implemented Okta, Auth0, and OAuth/OIDC authentication and authorization, plus Node.js and Express backend-for-frontend integrations.",
+      "Joined an early-stage fintech startup as its first frontend developer, establishing the UI architecture and delivering three production applications from the ground up for customers and internal teams.",
+      "As the company's sole UI developer, owned all frontend engineering across the company and end-to-end delivery of UI features.",
+      "Translated Figma designs into reusable React components and complex business forms for customer-facing products, while building the internal Admin platform with Material UI and customized components for data-intensive operational workflows.",
+      "Designed and built complex data-heavy React interfaces, including advanced tables, filtering, reusable layouts, drawers, and entity management screens for customer-facing and operational products.",
+      "Designed and implemented secure authentication and authorization flows using Okta, Auth0 and OAuth/OIDC across customer-facing and internal applications.",
+      "Built backend-for-frontend integrations using TypeScript, Node.js and Express to support API routing and communication between frontend services and backend APIs.",
+      "Used AI-assisted workflows with Claude Design, and Google Stitch to prototype Admin UI concepts, explore layout alternatives, validate UX directions, and accelerate implementation.",
+      "Partnered closely with Product, Backend, Support, Compliance, and Operations teams to refine requirements, solve production issues, and translate product requirements into scalable frontend solutions and intuitive user experiences.",
     ],
     stack: [
       "React",
@@ -174,11 +206,26 @@ export const projects: Project[] = [
       "Node.js",
       "Express",
       "Jest",
+      "HTML",
+      "CSS",
+      "SCSS",
+      "Auth0",
+      "Okta",
+      "OAuth/OIDC",
       "GitHub Actions",
+      "GitHub Copilot",
+      "Claude code",
+      "Figma",
     ],
   },
   {
     id: "grid-dynamics",
+    image: {
+      src: "/projects/grid-dynamics.png",
+      alt: "Knowledge management platform",
+      width: 983,
+      height: 983,
+    },
     company: "DAXX / Grid Dynamics",
     title: "Scientific data visualization",
     role: "Frontend Developer",
@@ -186,54 +233,79 @@ export const projects: Project[] = [
     description:
       "React applications for bioengineering research and knowledge-management platforms.",
     contributions: [
-      "Designed interactive force-directed graphs, heatmaps, hierarchical trees, charts, and scientific SVG diagrams.",
-      "Built reusable visualization components for large biological datasets and collaborated on frontend architecture and dashboards.",
+      "Developed React applications for bioengineering research and knowledge-management platforms serving scientific users.",
+      "Designed and implemented complex data visualization experiences using D3.js, including: force-directed graphs; heatmaps; hierarchical tree visualizations; line charts; pie charts; custom SVG-based scientific diagrams.",
+      "Built reusable visualization components capable of rendering large biological datasets while maintaining smooth interaction and performance.",
+      "Collaborated with managers and backend engineers to transform complex domain data into intuitive interactive user experiences.",
+      "Contributed to frontend architecture, Redux state management, Redux Saga middleware, reusable component libraries and dashboard development.",
+      "Mentored and conducted technical interviews for UI engineers."
     ],
-    stack: ["React", "D3.js", "SVG", "Redux", "Redux Saga"],
+    stack: ["React", "D3.js", "SVG", "Redux", "Redux Saga", "Axious", "Reselect", "HTML", "CSS", "SCSS", "Git"],
   },
   {
     id: "omnicore",
+    image: {
+      src: "/projects/omnicore.png",
+      alt: "E-commerce experiences",
+      width: 983,
+      height: 983,
+    },
     company: "Omnicore",
     title: "E-commerce experiences",
     role: "Junior Frontend Developer",
     period: "June 2017 – October 2018",
     description:
-      "Contributed to e-commerce websites for New Balance, Vsi Svoi, MD Fashion, Ultra Shop, and Borjomi.",
+      "Built corporate websites and contributed to e-commerce shopping experiences.",
     contributions: [
-      "Implemented responsive layouts, frontend interactions, templates, and scroll-based animations.",
       "Developed and maintained the company’s corporate website.",
+      "Developed e-commerce websites for big Ukrainian retailers: New Balance, Vsi Svoi, MD Fashion, UltraShop.",
+      "Worked on markup, Photoshop and Figma design-to-code implementation across multiple commercial websites.",
+      "Implemented responsive, pixel-accurate website layouts, frontend interactions, and scroll-based animations for commercial e-commerce and corporate websites.",
     ],
-    stack: ["JavaScript", "HTML", "SCSS", "Handlebars"],
+    stack: ["JavaScript", "jQuery", "HTML", "CSS", "SCSS", "Handlebars"],
   },
   {
-    id: "twin-win",
-    company: "Twin Win Games",
-    title: "HTML5 games & web",
-    role: "Trainee HTML5 Developer",
-    period: "September 2016 – February 2017",
+    id: "olshansky",
+    image: {
+      src: "/projects/olshansky.png",
+      alt: "E-commerce experiences",
+      width: 983,
+      height: 983,
+    },
+    company: "Olshansky & Partners",
+    title: "Marketing & growth",
+    role: "Internet Marketing Specialist",
+    period: "August 2014 – August 2016",
     description:
-      "Browser-based HTML5 games and interactive UI components, including a multiplayer chess game.",
+      "Before moving into software engineering, I worked in digital marketing and SEO, gaining hands-on experience with customer acquisition, analytics, conversion optimization, and online business growth. That background still shapes how I approach software today — not just as a technical system, but as a product built to solve user and business problems.",
     contributions: [
-      "Built real-time player interactions in collaboration with artists, product managers, and backend developers.",
-      "Created and maintained a corporate WordPress website.",
+      "Developed marketing strategies.",
+      "Wrote technical SEO audits.",
+      "Setted up email marketing campains.",
+      "Implemented SEO recomendations on WordPress websites.",
     ],
-    stack: ["JavaScript", "jQuery", "HTML5", "WordPress"],
+    stack: ["SEO", "PPC", "Email Marketing", "Marketing Strategies", "Digital Marketing", "Wordpress"],
   },
 ];
 export const additionalWork = [
   {
-    title: "Expense-tracking mobile app",
+    title: "NDA Project",
     description:
-      "React Native / Expo application: navigation flows, screens, and API integrations.",
+      "During one year contributed to a React Native / Expo expense-tracking mobile application, including navigation flows, screens, charts, and API integrations.",
   },
   {
-    title: "Corporate website",
+    title: "NDA Project",
     description:
-      "Production Next.js website: architecture, responsive UI, deployment, and SEO.",
+      "Production Next.js corporate website website: design, architecture, responsive UI, deployment, and SEO.",
   },
   {
-    title: "Technical SEO",
+    title: "Beforis",
     description:
-      "Canonical URLs, redirects, metadata, and indexing improvements in an existing production project.",
+      "Implemented technical SEO improvements including: canonical URLs, redirects, metadata, and indexing in an existing production VueJS project.",
   },
+  {
+    title: "Twin Win Games",
+    description:
+      "Created and maintained a company corporate WordPress website. Built real-time player interactions in collaboration with artists, product managers, and backend developers.",
+  }
 ];

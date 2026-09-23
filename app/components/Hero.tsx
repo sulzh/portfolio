@@ -37,12 +37,6 @@ export default function Hero() {
 
   return (
     <section className={styles.hero} id="top" aria-label="Introduction">
-      {/* <div className={styles.heroMeta}>
-        <span>Independent thinking. Product ownership.</span>
-        <span>
-          {profile.location} <span className={styles.dot} />
-        </span>
-      </div> */}
       <h1 className={styles.heroTitle}>
         <span className="sr-only">
           {profile.name} — {profile.titles.join(" | ")}
@@ -80,8 +74,6 @@ export default function Hero() {
       </h1>
       <div className={styles.heroBottom}>
         <div className={styles.heroIndex}>
-          {/* <span>REACT & TYPESCRIPT</span>
-          <span>FINTECH / SAAS / PRODUCT</span> */}
           <button
             className={styles.pause}
             onClick={() => setPaused((p) => !p)}

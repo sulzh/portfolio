@@ -56,48 +56,45 @@
 }
 .node {
   cursor: pointer;
-  outline-offset: 6px;
+}
+.skills .node:focus {
+  outline: none;
 }
 .node text {
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 12px;
   fill: var(--muted);
 }
-.node rect {
-  fill: var(--paper);
-}
-.node circle {
+.node .dot {
   fill: #96978d;
   stroke: var(--paper);
   stroke-width: 4;
 }
-.group circle {
+.group .dot {
   fill: var(--ink);
 }
 .group text {
   font-weight: 650;
   fill: var(--ink);
 }
-.root circle,
-.root rect {
+.root .dot {
   fill: var(--accent);
 }
 .root text {
   fill: #fff;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
-}
-.root rect {
-  width: 100px;
-  x: -50px;
 }
 .related:not(.root) text {
   fill: var(--accent);
 }
-.related circle {
+.related .dot {
   fill: var(--accent);
 }
-.node:focus-visible circle {
+.node[aria-pressed="true"] text {
+  fill: var(--ink);
+}
+.node:focus-visible .dot {
   stroke: var(--accent);
   stroke-width: 6;
 }
@@ -108,7 +105,7 @@
   min-height: 74px;
   padding: 20px 0;
   border-top: 1px solid var(--line);
-  font-size: 10px;
+  font-size: 12px;
 }
 .detail strong {
   min-width: 185px;
@@ -212,5 +209,78 @@
 @media (max-width: 420px) {
   .list {
     grid-template-columns: 1fr;
+  }
+}
+
+.node text {
+  stroke: var(--paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  pointer-events: none;
+}
+.root text {
+  stroke: none;
+}
+.node .hitArea {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+}
+.node .halo {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+  opacity: 0.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: breathe 5s ease-in-out infinite;
+  pointer-events: none;
+}
+.particles {
+  fill: var(--accent);
+  pointer-events: none;
+}
+.link,
+.activeLink {
+  pointer-events: none;
+  transition:
+    stroke 250ms,
+    stroke-width 250ms;
+}
+.node .dot,
+.node text {
+  transition: fill 250ms;
+}
+.skills[data-entered="true"] .canvas svg {
+  animation: appear 900ms ease-out both;
+}
+.skills:not([data-running="true"]) .halo,
+.skills:not([data-running="true"]) .canvas svg {
+  animation-play-state: paused;
+}
+.skills[data-motion="reduced"] .halo {
+  animation: none;
+}
+.skills[data-motion="reduced"] .particles {
+  display: none;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.12;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.32;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
