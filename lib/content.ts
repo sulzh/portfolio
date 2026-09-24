@@ -301,7 +301,11 @@ export const additionalWork = [
   {
     title: "Beforis",
     description:
-      "Implemented technical SEO improvements including: canonical URLs, redirects, metadata, and indexing in an existing production VueJS project.",
+      "Implemented technical SEO improvements in an existing production Vue.js application, including canonical URLs, redirects, metadata, and indexing. Improved the mobile Lighthouse performance score from 64 to 97 through targeted performance optimizations.",
+  },
+  {
+    title: "Cardiolise",
+    description: "Contributed to ECG & HRV analytics platform using React JS, Ant Design and CSS in JS.",
   },
   {
     title: "Twin Win Games",
