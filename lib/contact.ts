@@ -17,6 +17,7 @@ type Dependencies = {
 };
 
 const emailPattern = /^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/;
+const controlCharacters = /\p{Cc}/u;
 const localLimits = new Map<string, { count: number; until: number }>();
 
 export function contactConfigured(env: Env = {}) {
@@ -130,7 +131,12 @@ export function createContactHandler(deps: Dependencies = {}) {
         ok: false,
         message: "Please send your message from this website.",
       });
-    if (!request.headers.get("content-type")?.includes("application/json"))
+    const mediaType = request.headers
+      .get("content-type")
+      ?.split(";", 1)[0]
+      .trim()
+      .toLowerCase();
+    if (mediaType !== "application/json")
       return reply(415, {
         ok: false,
         message: "Please submit the contact form.",
@@ -166,10 +172,14 @@ export function createContactHandler(deps: Dependencies = {}) {
     if (
       input.name.length < 2 ||
       input.name.length > 100 ||
-      /[\r\n]/.test(input.name)
+      controlCharacters.test(input.name)
     )
       errors.name = "Enter a name between 2 and 100 characters.";
-    if (input.email.length > 254 || !emailPattern.test(input.email))
+    if (
+      input.email.length > 254 ||
+      controlCharacters.test(input.email) ||
+      !emailPattern.test(input.email)
+    )
       errors.email = "Enter a valid email address.";
     if (input.message.length < 10 || input.message.length > 5000)
       errors.message = "Enter a message between 10 and 5,000 characters.";
