@@ -45,6 +45,9 @@ for (const [name, body] of Object.entries({
   empty: {},
   email: { ...valid, email: "bad" },
   headerInjection: { ...valid, email: "a@b.com\r\nBcc: x@y.com" },
+  subjectInjection: { ...valid, name: "Visitor\r\nBcc: x@y.com" },
+  nameControlCharacter: { ...valid, name: "Test\u0000Visitor" },
+  emailControlCharacter: { ...valid, email: "test\u0000@example.com" },
   longName: { ...valid, name: "a".repeat(101) },
   shortMessage: { ...valid, message: "Hi" },
   longMessage: { ...valid, message: "a".repeat(5001) },
@@ -132,6 +135,69 @@ test("rejects cross-origin and unsupported content type", async () => {
     415,
   );
 });
+test("requires exact JSON media type before calling external services", async () => {
+  let calls = 0;
+  const handler = createContactHandler({
+    env,
+    limit: async () => {
+      calls++;
+      return true;
+    },
+    send: async () => {
+      calls++;
+      return true;
+    },
+  });
+  for (const type of [
+    "text/plain; application/json",
+    "text/plain; charset=application/json",
+    "application/json-patch+json",
+  ]) {
+    assert.equal(
+      (await handler(request(valid, { "Content-Type": type }))).status,
+      415,
+    );
+  }
+  assert.equal(calls, 0);
+  assert.equal(
+    (
+      await handler(
+        request(valid, {
+          "Content-Type": "Application/JSON; charset=utf-8",
+        }),
+      )
+    ).status,
+    200,
+  );
+});
+
+test("Unicode names and HTML-like messages remain plain text with fixed recipients", async () => {
+  const message = '<script>alert("test")</script>\nA & B < C';
+  let sent = false;
+  mock.method(globalThis, "fetch", async (_url: unknown, init: RequestInit) => {
+    const payload = JSON.parse(String(init.body));
+    assert.equal(payload.html, undefined);
+    assert.ok(payload.text.startsWith(message));
+    assert.deepEqual(payload.to, [env.CONTACT_TO]);
+    assert.equal(payload.from, env.CONTACT_FROM);
+    assert.equal(payload.reply_to, valid.email);
+    assert.equal(payload.bcc, undefined);
+    sent = true;
+    return Response.json({ id: "sent" });
+  });
+  const response = await createContactHandler({ env, limit: async () => true })(
+    request({
+      ...valid,
+      name: "Олександр O’Connor",
+      message,
+      to: "attacker@example.com",
+      bcc: "attacker@example.com",
+    }),
+  );
+  assert.equal(response.status, 200);
+  assert.equal(sent, true);
+});
+
 test("production requires durable limiter and trusted proxy header", async () => {
   assert.equal(contactConfigured({ ...env, NODE_ENV: "production" }), false);
   const prod = {
