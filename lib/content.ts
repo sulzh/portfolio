@@ -48,7 +48,7 @@ export const profile: Profile = {
     "My deepest expertise is in frontend engineering with React and TypeScript, but my work has increasingly extended across product decisions, API design and integration, backend services, architecture, and end-to-end delivery.",
     "Most recently, I spent 3.5 years at Rail, a fintech infrastructure startup acquired by Ripple, I joined as the first dedicated frontend engineer and built three production applications from the ground up. My work covered frontend architecture, complex operational workflows, authentication, API integrations, and end-to-end feature delivery.",
     "I enjoy working across product, design, frontend, and backend boundaries to turn complex requirements into useful, reliable software.",
-    "Now I'm activeley expanding my knowledges to become a Product engineer & owner",
+    "I'm currently expanding my expertise in product and AI engineering, building on my frontend background to take broader ownership across the product lifecycle.",
   ],
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/sulzh" },
@@ -127,7 +127,7 @@ export const skillGroups = [
       "Feature ownership",
       "UX decisions",
       "Iteration",
-      "SEO",
+      "Marketing & SEO",
     ],
   },
   {
@@ -206,6 +206,7 @@ export const projects: Project[] = [
       "Node.js",
       "Express",
       "Jest",
+      "Webpack",
       "HTML",
       "CSS",
       "SCSS",
@@ -262,7 +263,7 @@ export const projects: Project[] = [
       "Worked on markup, Photoshop and Figma design-to-code implementation across multiple commercial websites.",
       "Implemented responsive, pixel-accurate website layouts, frontend interactions, and scroll-based animations for commercial e-commerce and corporate websites.",
     ],
-    stack: ["JavaScript", "jQuery", "HTML", "CSS", "SCSS", "Handlebars"],
+    stack: ["JavaScript", "jQuery", "HTML", "CSS", "SCSS", "Handlebars", "Webpack"],
   },
   {
     id: "olshansky",
