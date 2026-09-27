@@ -125,54 +125,55 @@ test("graph supports mobile taps and resizing", async ({ browser }) => {
   await expect(root).toBeVisible();
   await context.close();
 });
-test("contact submitting, success, and errors preserve fields", async ({
-  page,
-}) => {
-  await page.route("**/api/contact", async (route) => {
-    if (route.request().method() === "GET") {
-      await route.fulfill({ json: { configured: true } });
-    } else {
-      await route.fallback();
-    }
-  });
-  await page.goto("/");
-  await page.getByLabel("Name", { exact: true }).fill("Test Visitor");
-  await page.getByLabel("Email", { exact: true }).fill("visitor@example.com");
-  await page
-    .getByLabel("Message", { exact: true })
-    .fill("A product engineering opportunity.");
-  await page.route("**/api/contact", async (route) => {
-    await route.fulfill({
-      status: 502,
-      contentType: "application/json",
-      body: JSON.stringify({
-        ok: false,
-        message: "Your message could not be sent.",
-      }),
+for (const path of ["/", "/rail"])
+  test(`contact submitting, success, and errors preserve fields on ${path}`, async ({
+    page,
+  }) => {
+    await page.route("**/api/contact", async (route) => {
+      if (route.request().method() === "GET") {
+        await route.fulfill({ json: { configured: true } });
+      } else {
+        await route.fallback();
+      }
     });
-  });
-  await page.getByRole("button", { name: "Send message" }).click();
-  await expect(page.getByRole("status")).toContainText("could not be sent");
-  await expect(page.getByLabel("Message", { exact: true })).toHaveValue(
-    "A product engineering opportunity.",
-  );
-  await page.unroute("**/api/contact");
-  let release!: () => void;
-  const pending = new Promise<void>((r) => (release = r));
-  await page.route("**/api/contact", async (route) => {
-    await pending;
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        ok: true,
-        message: "Your message has been sent.",
-      }),
+    await page.goto(path);
+    await page.getByLabel("Name", { exact: true }).fill("Test Visitor");
+    await page.getByLabel("Email", { exact: true }).fill("visitor@example.com");
+    await page
+      .getByLabel("Message", { exact: true })
+      .fill("A product engineering opportunity.");
+    await page.route("**/api/contact", async (route) => {
+      await route.fulfill({
+        status: 502,
+        contentType: "application/json",
+        body: JSON.stringify({
+          ok: false,
+          message: "Your message could not be sent.",
+        }),
+      });
     });
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByRole("status")).toContainText("could not be sent");
+    await expect(page.getByLabel("Message", { exact: true })).toHaveValue(
+      "A product engineering opportunity.",
+    );
+    await page.unroute("**/api/contact");
+    let release!: () => void;
+    const pending = new Promise<void>((r) => (release = r));
+    await page.route("**/api/contact", async (route) => {
+      await pending;
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          ok: true,
+          message: "Your message has been sent.",
+        }),
+      });
+    });
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByRole("button", { name: "Sending…" })).toBeDisabled();
+    release();
+    await expect(page.getByRole("status")).toContainText("has been sent");
+    await expect(page.getByLabel("Message", { exact: true })).toHaveValue("");
   });
-  await page.getByRole("button", { name: "Send message" }).click();
-  await expect(page.getByRole("button", { name: "Sending…" })).toBeDisabled();
-  release();
-  await expect(page.getByRole("status")).toContainText("has been sent");
-  await expect(page.getByLabel("Message", { exact: true })).toHaveValue("");
-});

@@ -1,37 +1,17 @@
 import Image from "next/image";
 import Hero from "./components/Hero";
 import Skills from "./components/Skills";
-import ContactForm from "./ContactForm";
+import Link from "next/link";
+import SiteHeader from "./components/SiteHeader";
+import SiteFooter from "./components/SiteFooter";
+import ContactSection from "./components/ContactSection";
 import { profile, projects, additionalWork } from "@/lib/content";
 import styles from "./portfolio.module.css";
 
 export default function Home() {
   return (
     <>
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <header className={styles.header}>
-        <a href="#top" className={styles.wordmark}>
-          <Image
-            src="/avatar.webp"
-            alt="avatar"
-            width={48}
-            height={48}
-            sizes="(max-width: 767px) 40px, 48px"
-            className={styles.avatar}
-          />
-          <span className={styles.wordmarkName}>Andrii Sulzhyk</span>
-        </a>
-        <nav aria-label="Primary navigation">
-          <a href="#skills">Skills</a>
-          <a href="#about">About</a>
-          <a href="#projects">Work</a>
-          <a href="#contact">
-            Let’s talk <span>↗</span>
-          </a>
-        </nav>
-      </header>
+      <SiteHeader home />
       <main id="main">
         <Hero />
         <section className={styles.section} id="about">
@@ -104,6 +84,14 @@ export default function Home() {
                       <li key={t}>{t}</li>
                     ))}
                   </ul>
+                  {project.href && (
+                    <Link
+                      href={project.href}
+                      className={`${styles.primaryLink} ${styles.projectLink}`}
+                    >
+                      Explore case study <span aria-hidden="true">↗</span>
+                    </Link>
+                  )}
                 </div>
               </article>
             ))}
@@ -130,46 +118,9 @@ export default function Home() {
           </div>
           <Skills />
         </section>
-        <section className={`${styles.section} ${styles.contact}`} id="contact">
-          <span className={styles.eyebrow}>03 / Contact</span>
-          <div className={styles.contactGrid}>
-            <div>
-              <h2>
-                Let’s build
-                <br />
-                something
-                <br />
-                <span>useful.</span>
-              </h2>
-              <p>
-                A product challenge, a role, or an idea?
-                <br />
-                I’d like to hear about it.
-              </p>
-              <a className={styles.textLink} href={`mailto:${profile.email}`}>
-                {profile.email} ↗
-              </a>
-            </div>
-            <ContactForm />
-          </div>
-        </section>
+        <ContactSection />
       </main>
-      <footer className={styles.footer}>
-        <div className={styles.footerLinks} aria-label="Profile links">
-          {profile.links.map((l) => (
-            <a key={l.label} href={l.href} download={l.download || undefined}>
-              {l.label}
-              <span>{l.download ? "↓" : "↗"}</span>
-            </a>
-          ))}
-        </div>
-        <div className={styles.footerMeta}>
-          <span>
-            © {new Date().getFullYear()} {profile.name}
-          </span>
-          <a href="#top">Back to top ↑</a>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

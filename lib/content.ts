@@ -19,6 +19,7 @@ export interface SkillLink {
 }
 export interface Project {
   id: string;
+  href?: string;
   company: string;
   title: string;
   role: string;
@@ -175,6 +176,7 @@ export const skillLinks: SkillLink[] = skillGroups.flatMap((g) => [
 export const projects: Project[] = [
   {
     id: "rail",
+    href: "/rail",
     image: {
       src: "/projects/rail.png",
       alt: "Rail fintech project cover with blue abstract waves and labels for management, onboarding, and internal admin interfaces",
@@ -186,16 +188,11 @@ export const projects: Project[] = [
     role: "Senior Frontend Engineer",
     period: "December 2022 – July 2026",
     description:
-      "Owned three production React applications, built from the ground up for customers and internal teams.",
+      "Rail built B2B payment infrastructure connecting traditional banking rails with stablecoins. I joined as the first dedicated frontend engineer and eventually owned frontend development across three production applications for customers and internal teams.",
     contributions: [
-      "Joined an early-stage fintech startup as its first frontend developer, establishing the UI architecture and delivering three production applications from the ground up for customers and internal teams.",
-      "As the company's sole UI developer, owned all frontend engineering across the company and end-to-end delivery of UI features.",
-      "Translated Figma designs into reusable React components and complex business forms for customer-facing products, while building the internal Admin platform with Material UI and customized components for data-intensive operational workflows.",
-      "Designed and built complex data-heavy React interfaces, including advanced tables, filtering, reusable layouts, drawers, and entity management screens for customer-facing and operational products.",
-      "Designed and implemented secure authentication and authorization flows using Okta, Auth0 and OAuth/OIDC across customer-facing and internal applications.",
-      "Built backend-for-frontend integrations using TypeScript, Node.js and Express to support API routing and communication between frontend services and backend APIs.",
-      "Used AI-assisted workflows with Claude Design, and Google Stitch to prototype Admin UI concepts, explore layout alternatives, validate UX directions, and accelerate implementation.",
-      "Partnered closely with Product, Backend, Support, Compliance, and Operations teams to refine requirements, solve production issues, and translate product requirements into scalable frontend solutions and intuitive user experiences.",
+      "Management UI — customer-facing financial operations.",
+      "Onboarding UI — self-service customer and compliance onboarding.",
+      "Internal Admin UI — operational tooling for Support, Compliance, and Operations.",
     ],
     stack: [
       "React",
