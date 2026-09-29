@@ -1,4 +1,7 @@
 .hero {
+  --hero-grain-opacity: 0.24;
+  position: relative;
+  isolation: isolate;
   margin-top: 28px;
   color: white;
   background:
@@ -17,7 +20,18 @@
     ),
     radial-gradient(ellipse at 70% 110%, #fff 0%, #315bff 30%, #020714 70%);
 }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("/textures/grain.svg") repeat;
+  opacity: var(--hero-grain-opacity);
+  mix-blend-mode: soft-light;
+}
 .heroInner {
+  position: relative;
+  z-index: 1;
   width: min(100% - 96px, 1440px);
   margin-inline: auto;
   min-height: 520px;
@@ -148,10 +162,10 @@
 }
 .technologyTags li {
   padding: 4px 10px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--accent);
   border-radius: 999px;
-  color: var(--ink);
-  font-size: 12px;
+  color: var(--accent);
+  font-size: 14px;
   font-weight: 400;
   line-height: 1.55;
 }

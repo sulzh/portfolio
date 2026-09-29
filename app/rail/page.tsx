@@ -53,7 +53,7 @@ export default function RailPage() {
         <p>
           As Rail evolved, I took ownership of frontend engineering across the
           company and built three production applications serving customers and
-          internal teams.
+          internal teams. In 2025, Rail was <a href="https://ripple.com/ripple-press/ripple-to-acquire-rail-for-200m-expanding-leadership-in-stablecoin-payments/" target="_blank" className={styles.link}>acquired by Ripple in a $200M deal</a>, bringing its stablecoin payments infrastructure into Ripple’s global payments platform.
         </p>
       </div>
 
