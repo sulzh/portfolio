@@ -1,0 +1,116 @@
+.section {
+  padding-block: 16px 8px;
+}
+.intro {
+  max-width: 57ch;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 16px;
+}
+.graph {
+  border-block: 1px solid var(--line);
+  padding-block: 24px 8px;
+}
+.graph svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 1190px;
+  margin-inline: auto;
+}
+.column {
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  fill: var(--muted);
+}
+.link {
+  fill: none;
+  stroke: #d0d0c7;
+  stroke-width: 1;
+  transition:
+    stroke 180ms,
+    opacity 180ms;
+}
+.activeLink {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.node text {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  fill: var(--muted);
+  stroke: var(--paper);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  pointer-events: none;
+  transition: fill 180ms;
+}
+.dot {
+  fill: #96978d;
+  stroke: var(--paper);
+  stroke-width: 3;
+}
+.product {
+  cursor: pointer;
+}
+.product text {
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  fill: var(--ink);
+}
+.product .dot {
+  fill: var(--accent);
+}
+.platform text {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: var(--ink);
+}
+.platform .dot {
+  fill: var(--ink);
+}
+.related text {
+  fill: var(--accent);
+}
+.related .dot {
+  fill: var(--accent);
+}
+.node[data-muted="true"] text {
+  fill: var(--muted);
+}
+.node[data-muted="true"] .dot {
+  fill: #96978d;
+}
+.hitArea {
+  fill: transparent;
+  stroke: transparent;
+}
+.graph .product:focus {
+  outline: none;
+}
+.product:focus-visible .hitArea {
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.hint {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+@media (max-width: 855px) {
+  .column {
+    font-size: 8px;
+    letter-spacing: 0.035em;
+  }
+  .product text {
+    font-size: 18px;
+  }
+}
+
+.graph[data-mobile="true"] svg {
+  max-width: 440px;
+}
