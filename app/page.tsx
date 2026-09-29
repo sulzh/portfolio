@@ -33,7 +33,7 @@ export default function Home() {
           <div id="projects" className={styles.projects}>
             <div className={styles.workHeading}>
               <h2>Selected work</h2>
-              <span>Most recent first / 2016–2026</span>
+              <span>Most recent first / 2014–2026</span>
             </div>
             {projects.map((project, i) => (
               <article className={styles.project} key={project.id}>
