@@ -40,9 +40,8 @@ export default function RailPage() {
     >
       <div className={styles.introduction}>
         <p>
-          Rail built B2B payment infrastructure connecting traditional banking
-          rails with stablecoins, enabling fintech companies and other
-          businesses to move money globally through a unified platform.
+          Rail built B2B payment infrastructure connecting traditional banking rails with stablecoins, enabling fintech companies and other businesses to move money globally through a unified platform.
+          By 2025, Rail powered over 10% of global B2B stablecoin payment volume, processing billions of dollars in cross-border payments.
         </p>
         <p>
           I joined Rail in late 2022 as its first dedicated frontend engineer.
