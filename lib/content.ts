@@ -188,7 +188,7 @@ export const projects: Project[] = [
     role: "Senior Frontend Engineer",
     period: "December 2022 – July 2026",
     description:
-      "Rail built B2B payment infrastructure connecting traditional banking rails with stablecoins. I joined as the first dedicated frontend engineer and eventually owned frontend development across three production applications for customers and internal teams.",
+      "Rail built B2B payment infrastructure connecting traditional banking rails with stablecoins. By 2025, Rail powered over 10% of global B2B stablecoin payment volume. I joined as its first dedicated frontend engineer and went on to own frontend development across three production applications serving customers and internal teams.",
     contributions: [
       "Management UI — customer-facing financial operations.",
       "Onboarding UI — self-service customer and compliance onboarding.",
