@@ -29,6 +29,7 @@ export interface Project {
   stack: string[];
   image?: { src: string; alt: string; width: number; height: number };
 }
+
 export const heroTitles = {
   suffix: "Engineering",
   steps: [
@@ -62,87 +63,98 @@ export const profile: Profile = {
     { label: "Email", href: "mailto:a.sulzhyk@gmail.com" },
   ],
 };
+
 export const skillGroups = [
   {
     name: "Frontend",
     description:
-      "Interfaces, architecture, and reusable components for production web and mobile products.",
+      "Building scalable, performant, and maintainable web and mobile applications.",
     skills: [
-      "React",
       "TypeScript",
+      "JavaScript",
+      "React",
       "React Native",
       "Next.js",
-      "Architecture",
-      "State Management",
-      "Performance",
-      "Testing",
+      "Vue.js",
+      "Nuxt",
+      "Redux Toolkit",
+      "RTK Query",
       "Design Systems",
     ],
   },
   {
     name: "Backend & APIs",
     description:
-      "Backend-for-frontend integrations, API communication, and secure authentication flows.",
+      "Server-side development, API design, data persistence, and secure integrations.",
     skills: [
       "Node.js",
-      "Express",
-      "REST",
-      "API contracts",
-      "Authentication",
-      "Integrations",
+      "Express.js",
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "SQL",
+      "REST APIs",
+      "OAuth/OIDC",
+      "BFF",
     ],
   },
   {
-    name: "Data visualization",
+    name: "Data Visualization",
     description:
-      "Interactive scientific interfaces that make complex biological data easier to explore.",
+      "Transforming complex datasets into intuitive and interactive visual experiences.",
     skills: [
       "D3.js",
       "SVG",
       "Canvas",
-      "Graphs",
-      "Heatmaps",
-      "Hierarchical trees",
-      "Boxplots",
+      "Interactive Charts",
+      "Graph Visualization",
+      "Scientific Data",
     ],
   },
   {
-    name: "Delivery & Architecture",
+    name: "Engineering & Architecture",
     description:
-      "Version control, testing, continuous delivery, and design collaboration.",
+      "Designing maintainable software with a focus on scalability, reliability, and quality.",
     skills: [
-      "Technical design",
+      "System Design",
+      "Application Architecture",
+      "State Management",
+      "Performance Optimization",
+      "Testing",
       "CI/CD",
       "Observability",
-      "Testing strategy",
-      "Release ownership",
     ],
   },
   {
     name: "Product & UX",
     description:
-      "Ownership across requirements, user experience, implementation, and production.",
+      "Connecting business objectives, user needs, and technical execution through end-to-end product ownership.",
     skills: [
-      "Product discovery",
-      "Requirements",
-      "Feature ownership",
-      "UX decisions",
-      "Iteration",
-      "Marketing & SEO",
+      "End-to-end Ownership",
+      "Product Thinking",
+      "UX & Interaction Design",
+      "Prototyping",
+      "Requirements Analysis",
+      "SEO",
+      "Digital Marketing",
     ],
   },
   {
-    name: "Currently expanding",
-    description: "Actively developing deeper AI, backend and database expertise.",
+    name: "AI & Agents",
+    description:
+      "Exploring LLM-powered applications, autonomous agents, and AI-driven workflows.",
     skills: [
-      "System Design",
-      "SQL",
-      "AI Engineering",
-      "Backend Architecture",
-      "Database Design",
+      "LLM Integration",
+      "Prompt Engineering",
+      "Agent Development",
+      "Agentic Workflows",
+      "Tool Calling",
+      "Agent Skills",
+      "Evals",
     ],
   },
 ];
+
 export const skillNodes: SkillNode[] = [
   {
     id: "root",
@@ -169,10 +181,12 @@ export const skillNodes: SkillNode[] = [
     })),
   ]),
 ];
+
 export const skillLinks: SkillLink[] = skillGroups.flatMap((g) => [
   { source: "root", target: g.name },
   ...g.skills.map((s) => ({ source: g.name, target: `${g.name}:${s}` })),
 ]);
+
 export const projects: Project[] = [
   {
     id: "rail",
@@ -200,7 +214,7 @@ export const projects: Project[] = [
       "Redux Toolkit",
       "RTK Query",
       "Node.js",
-      "Express",
+      "Express.js",
       "Jest",
       "Webpack",
       "TanStack Router",
@@ -287,6 +301,7 @@ export const projects: Project[] = [
     stack: ["SEO", "PPC", "Email Marketing", "Marketing Strategies", "Digital Marketing", "Wordpress"],
   },
 ];
+
 export const additionalWork = [
   {
     title: "NDA Project",
@@ -296,7 +311,7 @@ export const additionalWork = [
   {
     title: "NDA Project",
     description:
-      "Developed production Next.js corporate website including: design, architecture, responsive UI, deployment, and SEO.",
+      "Developed production Next.js corporate website including: UI/UX design, architecture, responsive UI, deployment, and SEO.",
   },
   {
     title: "Beforis",
