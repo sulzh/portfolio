@@ -316,7 +316,7 @@ export const additionalWork = [
   {
     title: "Beforis",
     description:
-      "Implemented technical SEO improvements in an existing production Vue.js application, including canonical URLs, redirects, metadata, and indexing. Improved the mobile Lighthouse performance score from 64 to 97 through targeted performance optimizations.",
+      "Delivered new features and technical SEO enhancements for an existing production Vue.js/Nuxt application, including canonical URLs, redirects, metadata, and indexing optimization. Increased the mobile Lighthouse performance score from 64 to 97 through targeted optimizations.",
   },
   {
     title: "Cardiolise",
